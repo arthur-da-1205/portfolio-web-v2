@@ -1,65 +1,36 @@
 ---
-import ThemeToggle from "@components/ThemeToggle";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/red-hat-mono";
+import "../styles/global.css";
 
 interface Props {
   title: string;
+  description: string;
 }
 
-const { title } = Astro.props;
+const { title, description } = Astro.props;
 ---
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/favicon.ico" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="canonical" href=""/>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <title>Arthur Darwanto - Software Developer</title>
-    <meta
-      name="description"
-      content="Hello there! I'm Arthur Darwwanto, a software engineer based in Indonesia and I love programming."
-    />
-    <meta
-      name="keywords"
-      content="Arthur Darwanto, Darwanto Arthur, ArthurDarwanto, arthurdarwanto, Arthur Developer, software engineer, web developer, front-end developer, full-stack developer, fullstack developer, software developer, react developer, react native developer, nodejs, nestjs"
-    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <script is:inline>
-      // Initialize theme before render to prevent flash
-      const theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      if (theme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
+      // Set the theme before first paint to prevent a flash
+      const saved = localStorage.getItem("theme");
+      const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.classList.toggle(
+        "dark",
+        saved ? saved === "dark" : prefersDark,
+      );
     </script>
-    <style is:global>
-      @font-face {
-        font-family: 'Bricolage Grotesque';
-        src: url('/fonts/BricolageGrotesque.ttf') format('ttf');
-        font-display: swap;
-      }
-
-      html,
-      body {
-        width: 100%;
-        min-width: 100%;
-        overflow-x: hidden;
-      }
-    </style>
   </head>
-  <body class="h-full w-full antialiased bg-white dark:bg-gray-950 transition-colors duration-300">
-    <ThemeToggle client:load />
-    <div
-      class="relative min-h-screen w-full overflow-x-hidden bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-950 dark:to-gray-900 transition-colors duration-300"
-    >
-      {/* Main content container */}
-      <div
-        class="relative mx-auto w-full max-w-none px-4 py-8 sm:max-w-screen-xl lg:py-12 lg:pb-28"
-      >
-        <slot />
-      </div>
-    </div>
+  <body>
+    <slot />
   </body>
 </html>

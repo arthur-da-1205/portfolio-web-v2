@@ -1,48 +1,31 @@
 ---
-import Divider from "@components/Divider";
-import HeadingSection from "@components/sections/HeadingSection";
-import AboutSection from "@components/sections/AboutSection";
-import WorkExperience from "@components/sections/WorkExpSection";
-import ProfessionalPortfolio from "@components/sections/ProfessionalPortoSection";
-import ClientsSection from "@components/sections/ClientsSection";
-import ContactSection from "@components/sections/ContactSection";
-import Navigation from "@components/Navigation";
-import Footer from "@components/Footer";
+import About from "@components/About.astro";
+import Clients from "@components/Clients.astro";
+import Contact from "@components/Contact.astro";
+import Experience from "@components/Experience.astro";
+import Header from "@components/Header.astro";
+import Hero from "@components/Hero.astro";
+import Portfolio from "@components/Portfolio.astro";
+import Skills from "@components/Skills.astro";
 import Layout from "@layouts/Layout.astro";
-import SkillSetSection from "@components/sections/SkillSetSection";
 ---
 
-
-<Layout title="Arthur Darwanto - Software Developer">
-  <Navigation client:load />
-  <div class="space-y-16">
-    <div data-section="heading">
-      <HeadingSection client:load />
-    </div>
-    <Divider client:load />
-    <div data-section="about">
-      <AboutSection client:load />
-    </div>
-    <Divider client:load />
-    <div data-section="skills">
-      <SkillSetSection client:load />
-    </div>
-    <Divider client:load />
-    <div data-section="experience">
-      <WorkExperience client:load />
-    </div>
-    <Divider client:load />
-    <div data-section="portfolio">
-      <ProfessionalPortfolio client:load />
-    </div>
-    <Divider client:load />
-    <div data-section="clients">
-      <ClientsSection client:load />
-    </div>
-    <Divider client:load />
-    <div data-section="contact">
-      <ContactSection client:load />
-    </div>
-  </div>
-  <Footer client:load />
+<Layout
+  title="Arthur Darwanto - Software Developer"
+  description="Hello there! I'm Arthur Darwanto, a software engineer based in Indonesia and I love programming."
+>
+  <Header />
+  <main>
+    <Hero />
+    <About />
+    <Skills />
+    <Experience />
+    <Portfolio />
+    <Clients />
+    <Contact />
+  </main>
+  <footer class="wrap flex flex-wrap justify-between gap-x-8 gap-y-2 py-8 text-base text-muted">
+    <p>Full-stack Developer | Indonesia</p>
+    <p>© {new Date().getFullYear()} Arthur Darwanto. Made with passion and code.</p>
+  </footer>
 </Layout>

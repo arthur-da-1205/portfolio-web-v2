@@ -1,0 +1,51 @@
+---
+import { experiences } from "@libs/content";
+import Section from "./Section.astro";
+---
+
+<Section id="experience" title="Work Experience" band>
+  <div class="-my-4 divide-y divide-line">
+    {
+      experiences.map((job) => (
+        <details class="group">
+          <summary class="flex cursor-pointer list-none items-center gap-6 py-4 [&::-webkit-details-marker]:hidden">
+            <span class="grid flex-1 gap-x-8 md:grid-cols-[1fr_16rem] md:items-baseline">
+              <span class="text-xl font-semibold group-hover:text-accent">{job.title}</span>
+              <span class="text-base text-muted">{job.period}</span>
+            </span>
+            <svg
+              class="shrink-0 text-accent group-open:rotate-45"
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              aria-hidden="true"
+            >
+              <path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </summary>
+          <div class="max-w-[42rem] pb-6">
+            {job.description && <p class="mb-2">{job.description}</p>}
+            {job.links && (
+              <p class="mb-2 flex flex-wrap gap-x-6 gap-y-2">
+                {job.links.map(({ text, href }) => (
+                  <a href={href} target="_blank" rel="noopener noreferrer" class="inline-link">
+                    {text}
+                  </a>
+                ))}
+              </p>
+            )}
+            <p>
+              {job.companyUrl ? (
+                <a href={job.companyUrl} target="_blank" rel="noopener noreferrer" class="inline-link">
+                  {job.company}
+                </a>
+              ) : (
+                job.company
+              )}
+            </p>
+          </div>
+        </details>
+      ))
+    }
+  </div>
+</Section>

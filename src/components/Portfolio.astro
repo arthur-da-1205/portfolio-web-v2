@@ -1,0 +1,84 @@
+---
+import { Image } from "astro:assets";
+import { projects } from "@libs/content";
+import Section from "./Section.astro";
+---
+
+<Section id="portfolio" title="Professional Work">
+  <div class="hidden justify-end gap-3 md:flex">
+    <button type="button" data-step="-1" class="button-quiet">Previous</button>
+    <button type="button" data-step="1" class="button-quiet">Next</button>
+  </div>
+  <ul
+    slot="wide"
+    id="strip"
+    tabindex="0"
+    aria-label="Projects, scroll sideways"
+    class="strip mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-6 sm:gap-10"
+  >
+    {
+      projects.map((project) => (
+        <li class="w-[82vw] max-w-[42rem] shrink-0 snap-start">
+          <Image
+            src={project.image}
+            alt={`Screens from ${project.name}`}
+            widths={[480, 800, 1344]}
+            sizes="(min-width: 820px) 672px, 82vw"
+            class="aspect-[3/2] w-full rounded-lg border border-line bg-band object-contain"
+          />
+          <h3 class="mt-5 text-2xl font-bold">{project.name}</h3>
+          <p class="mt-1">{project.description}</p>
+          <p class="mt-3 text-base text-muted">{project.tags.join(", ")}</p>
+          {project.links.length > 0 && (
+            <p class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+              {project.links.map(({ text, href }) => (
+                <a href={href} target="_blank" rel="noopener noreferrer" class="inline-link">
+                  {text}
+                </a>
+              ))}
+            </p>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<style>
+  /* Line the first project up with the page margin, then run off the edge. */
+  .strip {
+    --edge: max(1.25rem, calc((100vw - 76rem) / 2 + 2rem));
+    padding-inline: var(--edge);
+    scroll-padding-inline: var(--edge);
+  }
+</style>
+
+<script>
+  const strip = document.querySelector<HTMLElement>("#strip")!;
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-step]");
+
+  const syncButtons = () => {
+    const end = strip.scrollWidth - strip.clientWidth;
+    for (const button of buttons)
+      button.style.visibility =
+        button.dataset.step === "1"
+          ? strip.scrollLeft < end - 4 ? "visible" : "hidden"
+          : strip.scrollLeft > 4 ? "visible" : "hidden";
+  };
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const [first, second] = strip.children as unknown as HTMLElement[];
+      const step = second.offsetLeft - first.offsetLeft;
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      strip.scrollBy({
+        left: Number(button.dataset.step) * step,
+        behavior: calm ? "auto" : "smooth",
+      });
+    });
+  }
+
+  strip.addEventListener("scroll", syncButtons, { passive: true });
+  addEventListener("resize", syncButtons);
+  syncButtons();
+</script>
