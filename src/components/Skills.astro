@@ -1,0 +1,21 @@
+---
+import { skills } from "@libs/content";
+import Section from "./Section.astro";
+---
+
+<Section id="skills" title="My Skill Sets">
+  <div class="grid gap-x-10 gap-y-10 md:grid-cols-[auto_auto_auto] md:justify-between">
+    {
+      skills.map(({ area, names }) => (
+        <div>
+          <h3 class="text-muted">{area}</h3>
+          <ul class="mt-2 space-y-1.5 text-xl font-semibold leading-snug">
+            {names.map((name) => (
+              <li>{name}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</Section>

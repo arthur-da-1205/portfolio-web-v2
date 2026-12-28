@@ -1,0 +1,36 @@
+---
+import { about } from "@libs/content";
+import Section from "./Section.astro";
+
+const whatsapp =
+  "https://api.whatsapp.com/send/?phone=6281913581675&text&type=phone_number&app_absent=0";
+---
+
+<Section id="about" title="About Me" band>
+  <p class="max-w-[46rem] text-[1.375rem] leading-relaxed sm:text-2xl sm:leading-relaxed">
+    {about.intro}
+  </p>
+  <dl class="mt-10 flex flex-wrap gap-x-12 gap-y-4">
+    {
+      about.highlights.map(({ number, label }) => (
+        <div class="flex items-baseline gap-2.5">
+          <dt class="order-2 text-muted">{label}</dt>
+          <dd class="text-2xl font-bold text-accent">{number}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <div class="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-3">
+    {
+      about.strengths.map(({ name, detail }) => (
+        <div>
+          <h3 class="text-xl font-semibold leading-snug">{name}</h3>
+          <p class="mt-2 text-base leading-relaxed text-muted">{detail}</p>
+        </div>
+      ))
+    }
+  </div>
+  <p class="mt-10">
+    <a href={whatsapp} target="_blank" rel="noopener noreferrer" class="inline-link">Get In Touch</a>
+  </p>
+</Section>

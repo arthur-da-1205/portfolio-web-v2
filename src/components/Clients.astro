@@ -1,0 +1,21 @@
+---
+import { clients } from "@libs/content";
+import Section from "./Section.astro";
+---
+
+<Section id="clients" title="Clients">
+  <ul class="grid grid-cols-2 items-center gap-x-12 gap-y-12 sm:grid-cols-3">
+    {
+      clients.map((client) => (
+        <li class="flex h-14 items-center justify-center lg:justify-start">
+          <img
+            src={client.logo}
+            alt={client.name}
+            loading="lazy"
+            class:list={["max-h-full max-w-[11rem] object-contain", client.class]}
+          />
+        </li>
+      ))
+    }
+  </ul>
+</Section>

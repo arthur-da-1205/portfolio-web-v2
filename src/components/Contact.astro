@@ -1,0 +1,67 @@
+---
+import { contact } from "@libs/content";
+import Section from "./Section.astro";
+---
+
+<Section id="contact" title="Let's Connect" band>
+  <p class="max-w-[38rem] text-xl leading-relaxed">
+    Have a project in mind? Feel free to reach out to me through the form below
+    or contact me directly.
+  </p>
+    <form id="contact-form" action={contact.form} method="POST" class="mt-8 grid max-w-[44rem] gap-5 sm:grid-cols-2">
+      <label class="font-medium">
+        Name
+        <input class="field" type="text" name="name" placeholder="Your name" autocomplete="name" required />
+      </label>
+      <label class="font-medium">
+        Email
+        <input class="field" type="email" name="email" placeholder="your@email.com" autocomplete="email" required />
+      </label>
+      <label class="font-medium sm:col-span-2">
+        Subject
+        <input class="field" type="text" name="subject" placeholder="Project inquiry" required />
+      </label>
+      <label class="font-medium sm:col-span-2">
+        Message
+        <textarea class="field" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+      </label>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3 sm:col-span-2">
+        <button type="submit" class="button disabled:opacity-60">Send Message</button>
+        <p id="form-status" role="status" class="font-medium"></p>
+      </div>
+    </form>
+  <p class="mt-10 text-muted">Or reach out directly via:</p>
+  <p class="mt-2 flex flex-wrap gap-x-6 gap-y-2">
+    <a href={contact.email} class="inline-link">Email</a>
+    <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" class="inline-link">WhatsApp</a>
+    <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" class="inline-link">LinkedIn</a>
+  </p>
+</Section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#contact-form")!;
+  const status = document.querySelector<HTMLElement>("#form-status")!;
+  const button = form.querySelector<HTMLButtonElement>("button")!;
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    status.textContent = "Sending…";
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      });
+      if (!response.ok) throw new Error(`Form returned ${response.status}`);
+      form.reset();
+      status.textContent = "Message sent successfully! I'll get back to you soon.";
+    } catch {
+      status.textContent =
+        "Failed to send message. Please try again.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

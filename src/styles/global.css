@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --page: 255 255 255;
+    --band: 243 246 251;
+    --ink: 17 24 39;
+    --muted: 75 85 99;
+    --line: 214 220 230;
+    --accent: 37 99 235;
+    --on-accent: 255 255 255;
+    color-scheme: light;
+  }
+
+  .dark {
+    --page: 3 7 18;
+    --band: 17 24 39;
+    --ink: 243 244 246;
+    --muted: 170 179 194;
+    --line: 45 55 72;
+    --accent: 125 175 255;
+    --on-accent: 3 7 18;
+    color-scheme: dark;
+  }
+
+  html {
+    @apply bg-page;
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.25rem;
+  }
+
+  body {
+    @apply bg-page font-sans text-[1.125rem] leading-relaxed tracking-[0.01em] text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-4 outline-accent;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8;
+  }
+
+  .inline-link {
+    @apply font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+
+  .button {
+    @apply inline-flex items-center justify-center rounded-lg border-2 border-accent bg-accent px-5 py-2.5 font-semibold text-on-accent hover:border-ink hover:bg-ink hover:text-page;
+  }
+
+  .button-quiet {
+    @apply inline-flex items-center justify-center rounded-lg border-2 border-accent px-5 py-2.5 font-semibold text-accent hover:bg-accent hover:text-on-accent;
+  }
+
+  .field {
+    @apply mt-1.5 block w-full rounded-lg border border-muted bg-page px-3.5 py-2.5 text-ink;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
