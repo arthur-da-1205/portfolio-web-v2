@@ -1,7 +1,6 @@
 ---
-import { Image } from "astro:assets";
-import photo from "@assets/photo_profile.png";
 import { contact } from "@libs/content";
+import Avatar from "./Avatar.astro";
 import Signature from "./Signature.astro";
 
 const social = [
@@ -18,16 +17,7 @@ const social = [
   >
     <span class="flex flex-wrap items-center gap-x-[0.28em]">
       Hello! I'm
-      <span class="relative inline-block h-[0.95em] w-[0.95em] shrink-0 overflow-hidden rounded-[0.22em] bg-band">
-        <Image
-          src={photo}
-          alt=""
-          widths={[240, 480]}
-          sizes="240px"
-          loading="eager"
-          class="absolute left-[-68%] top-[-8%] h-auto w-[235%] max-w-none"
-        />
-      </span>
+      <Avatar class="h-[0.95em] w-[0.95em] shrink-0 rounded-[0.22em]" />
     </span>
     <span class="block">Arthur Darwanto</span>
   </h1>
